@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --color-light-green: #12544F;
+  --color-text-green: #8bbb92;
+  --color-bg-green: #092328;
+  
+}
+
+@font-face {
+  font-family: "Estedad";
+  src: url(../fonts/Estedad.ttf);
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+  direction: rtl;
+  font-family: "Estedad";
+}
+
+#searchbox {
+  background-color: #12544f;
+}
+
+#background {
+  background-image: url(images/home/hero.webp);
+}
+
+.item-animate {
+  transition: all 0.5s ease-in-out;
+  border-bottom: 1px solid transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-bottom: 3px;
+  cursor: pointer;
+}
+
+.item-animate::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0; /* لنگر از سمت راست */
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.item-animate:hover::after {
+  animation: underline-rtl 0.7s ease forwards;
+}
+
+@keyframes underline-rtl {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
