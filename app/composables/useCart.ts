@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { computed, onMounted, watch } from "vue";
 
 type CartItem = {
   id: number;
@@ -7,9 +7,40 @@ type CartItem = {
   quantity: number;
 };
 
-const cartItems = ref([] as CartItem[]);
-
 export function useCart() {
+  const isCartLoaded = useState<boolean>("cart-loaded", () => false);
+  const cartItems = useState<CartItem[]>("cart-item", () => []);
+  onMounted(() => {
+    if (!isCartLoaded.value) {
+      loadCart();
+      isCartLoaded.value = true;
+    }
+  });
+
+  watch(
+    cartItems,
+    () => {
+      if (isCartLoaded.value) {
+        saveCart();
+      }
+    },
+    { deep: true },
+  );
+  const saveCart = () => {
+    localStorage.setItem("cart", JSON.stringify(cartItems.value));
+  };
+  const loadCart = () => {
+    try {
+      const cart = localStorage.getItem("cart");
+
+      if (cart) {
+        const data = JSON.parse(cart);
+        cartItems.value = data;
+      }
+    } catch (error) {
+      console.error("Failed to load cart:", error);
+    }
+  };
   const addToCart = (item: CartItem) => {
     const existingItem = cartItems.value.find(
       (product) => product.id === item.id,
@@ -27,7 +58,7 @@ export function useCart() {
     if (findItem) {
       ++findItem.quantity;
     } else {
-      return "Product not found in cart.";
+      console.log("Product not found in cart.");
     }
     console.log("Product quantity increased successfully: ", cartItems.value);
   };
@@ -38,10 +69,10 @@ export function useCart() {
       if (findItem.quantity >= 2) {
         --findItem.quantity;
       } else {
-        return "Minimum quantity reached.";
+        console.log("Minimum quantity reached.");
       }
     } else {
-      return "Product not found in cart.";
+      console.log("Product not found in cart.");
     }
     console.log("Product quantity decreased successfully.", cartItems.value);
   };
@@ -53,10 +84,16 @@ export function useCart() {
     if (findIndexItem >= 0) {
       cartItems.value.splice(findIndexItem, 1);
     } else {
-      return "Product not found in cart.";
+      console.log("Product not found in cart.");
     }
     console.log("Product Deleted.", cartItems.value);
   };
+
+  const cartTotal = computed(() =>
+    cartItems.value.reduce((total, item) => {
+      return total + item.price * item.quantity;
+    }, 0),
+  );
 
   return {
     cartItems,
@@ -64,5 +101,7 @@ export function useCart() {
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
+    cartTotal,
+    loadCart,
   };
 }

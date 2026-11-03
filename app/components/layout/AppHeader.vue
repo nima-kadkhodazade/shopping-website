@@ -1,7 +1,7 @@
 <script setup>
 import { User, ShoppingCart } from "@lucide/vue";
 import { useCart } from "#imports";
-import { computed, ref } from "#imports";
+import { computed } from "#imports";
 
 const { cartItems } = useCart();
 const cartCount = computed(() =>
@@ -52,9 +52,11 @@ const cartCount = computed(() =>
           <User />
         </li>
         <li class="item-animate">
-          <UChip :text="cartCount" size="3xl" class="select-none">
-            <ShoppingCart />
-          </UChip>
+          <NuxtLink to="/cart">
+            <UChip :text="cartCount" size="3xl" class="select-none">
+              <ShoppingCart />
+            </UChip>
+          </NuxtLink>
         </li>
       </ul>
     </div>

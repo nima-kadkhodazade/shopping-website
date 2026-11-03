@@ -31,7 +31,7 @@ const products: Product[] = [
     image: "../public/images/Product/400x400.webp",
     stock: 0,
   },
-    {
+  {
     id: 4,
     name: "بستنی خشک ۵۰۰ گرمی",
     price: 550000,
