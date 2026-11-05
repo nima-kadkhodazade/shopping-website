@@ -43,7 +43,7 @@ const products: Product[] = [
 <template>
   <section id="background">
     <div
-      class="flex justify-center lg:pr-20 lg:justify-start p-10 text-center bg-cover bg-no-repeat h-[calc(100vh-200px)] items-center"
+      class="flex justify-center lg:pr-20 pt-10 lg:justify-start p-10 text-center bg-cover bg-no-repeat h-[calc(100vh-200px)] items-center"
     >
       <div
         class="text-bg-green flex flex-col items-center lg:items-start gap-4 cursor-default"
@@ -66,6 +66,7 @@ const products: Product[] = [
           class="w-fit cursor-pointer bg-bg-green text-text-green hover:bg-text-green hover:text-bg-green"
           size="xl"
           variant="solid"
+          to="/product"
         >
           مشاهده محصولات</UButton
         >

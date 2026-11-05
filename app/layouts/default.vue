@@ -1,11 +1,11 @@
 <template>
-    <div>
-        <LayoutAppHeader />
+  <div>
+    <LayoutAppHeader />
 
-        <main>
-            <slot />
-        </main>
+    <main>
+      <slot />
+    </main>
 
-        <LayoutAppFooter />
-    </div>
+    <LayoutAppFooter />
+  </div>
 </template>

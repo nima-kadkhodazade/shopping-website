@@ -13,7 +13,7 @@ const cartCount = computed(() =>
 
 <template>
   <header
-    class="flex sticky text-text-green bg-bg-green justify-between items-center p-3"
+    class="flex sticky text-text-green bg-bg-green justify-between items-center p-3 top-0 inset-x-0 z-50 h-14"
   >
     <div>
       <ul class="list-none font-semibold">

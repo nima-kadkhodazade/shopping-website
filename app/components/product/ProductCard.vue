@@ -33,38 +33,42 @@ function addCartItem() {
 }
 </script>
 <template>
-  <article
-    style="width: 400px; height: auto"
-    class="p-5 flex rounded-xl flex-col gap-5 bg-text-green text-bg-green group hover:shadow-md hover:shadow-text-green transition-shadow"
+  <div
+    class="bg-transparent hover:bg-[#2A6B5C] transition-colors p-3 rounded-2xl"
   >
-    <div>
-      <NuxtImg
-        :src="props.image"
-        height="400"
-        width="400"
-        loading="lazy"
-        class="aspect-square object-contain rounded-2xl group-hover:scale-105 transition-all"
-      />
-    </div>
-    <div class="flex flex-row-reverse justify-between items-center">
-      <button
-        @click="toggleFav"
-        class="cursor-pointer outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
-      >
-        <Heart :fill="isActive ? 'currentColor' : 'none'" />
-      </button>
-      <div class="flex flex-col items-center cursor-default select-none">
-        <span> {{ props.name }} </span>
-        <span v-if="props.stock > 0">{{ formatPrice(props.price) }}</span>
-        <span v-else>ناموجود</span>
+    <article
+      style="width: 400px; height: auto"
+      class="p-5 flex rounded-xl flex-col gap-5 bg-text-green text-bg-green"
+    >
+      <div>
+        <NuxtImg
+          :src="props.image"
+          height="400"
+          width="400"
+          loading="lazy"
+          class="aspect-square object-contain rounded-2xl transition-all"
+        />
       </div>
-      <UButton
-        @click="addCartItem"
-        :disabled="props.stock == 0"
-        class="cursor-pointer active:bg-bg-green active:opacity-80 text-bg-green disabled:bg-transparent disabled:text-bg-green bg-text-green outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
-      >
-        <ShoppingCart />
-      </UButton>
-    </div>
-  </article>
+      <div class="flex flex-row-reverse justify-between items-center">
+        <button
+          @click="toggleFav"
+          class="cursor-pointer outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
+        >
+          <Heart :fill="isActive ? 'currentColor' : 'none'" />
+        </button>
+        <div class="flex flex-col items-center cursor-default select-none">
+          <span> {{ props.name }} </span>
+          <span v-if="props.stock > 0">{{ formatPrice(props.price) }}</span>
+          <span v-else>ناموجود</span>
+        </div>
+        <UButton
+          @click="addCartItem"
+          :disabled="props.stock == 0"
+          class="cursor-pointer active:bg-bg-green active:opacity-80 text-bg-green disabled:bg-transparent disabled:text-bg-green bg-text-green outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
+        >
+          <ShoppingCart />
+        </UButton>
+      </div>
+    </article>
+  </div>
 </template>

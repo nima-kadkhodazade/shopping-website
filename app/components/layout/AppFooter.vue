@@ -15,10 +15,10 @@ import TelegramFillIcon from "@iconify-vue/akar-icons/telegram-fill";
 import XFillIcon from "@iconify-vue/akar-icons/x-fill";
 </script>
 <template>
-  <footer class="text-text-green sticky bg-bg-green p-10">
+  <footer class="text-text-green sticky overflow-hidden bg-bg-green p-10">
     <!-- Top Side Of Footer -->
     <div
-      class="flex flex-wrap lg:justify-around justify-start gap-10 lg:gap-0 p-5"
+      class="flex flex-wrap wrap-normal lg:justify-around justify-center gap-10 lg:gap-0 p-5"
     >
       <div class="flex flex-col justify-center gap-5">
         <div class="flex items-center gap-5 w-full">
@@ -53,7 +53,7 @@ import XFillIcon from "@iconify-vue/akar-icons/x-fill";
       </div>
       <div class="flex flex-col gap-4">
         <h1 class="text-3xl">دسته‌بندی محصولات</h1>
-        <ul class="flex flex-col gap-2">
+        <ul class="flex items-center lg:items-start flex-col gap-2">
           <li class="item-animate">پسته</li>
           <li class="item-animate">بادام</li>
           <li class="item-animate">گردو</li>
@@ -64,8 +64,8 @@ import XFillIcon from "@iconify-vue/akar-icons/x-fill";
         </ul>
       </div>
       <div class="flex flex-col gap-4">
-        <h1 class="text-3xl">لینک‌های سریع</h1>
-        <ul class="flex flex-col gap-2">
+        <h1 class="text-3xl">لینک های سریع</h1>
+        <ul class="flex items-center lg:items-start flex-col gap-2">
           <li class="item-animate">صفحه اصلی</li>
           <li class="item-animate">درباره ما</li>
           <li class="item-animate">تماس با ما</li>

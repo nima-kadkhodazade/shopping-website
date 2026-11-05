@@ -7,6 +7,37 @@ type CartItem = {
   quantity: number;
 };
 
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+}
+
+const isValidProduct = (value: unknown): value is Product => {
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    return false;
+  const product = value as Record<string, unknown>;
+  if (
+    typeof product.id !== "number" ||
+    typeof product.name !== "string" ||
+    typeof product.price !== "number" ||
+    typeof product.quantity !== "number"
+  )
+    return false;
+  if (
+    !Number.isInteger(product.id) ||
+    product.id <= 0! ||
+    !product.name.trim() ||
+    !Number.isFinite(product.price) ||
+    !Number.isInteger(product.quantity)
+  )
+    return false;
+  if (!(product.price >= 0 && product.quantity > 0)) return false;
+
+  return true;
+};
+
 export function useCart() {
   const isCartLoaded = useState<boolean>("cart-loaded", () => false);
   const cartItems = useState<CartItem[]>("cart-item", () => []);
@@ -32,9 +63,10 @@ export function useCart() {
   const loadCart = () => {
     try {
       const cart = localStorage.getItem("cart");
-
       if (cart) {
         const data = JSON.parse(cart);
+        if (!Array.isArray(data)) return false;
+        if (!data.every(isValidProduct)) return false;
         cartItems.value = data;
       }
     } catch (error) {
