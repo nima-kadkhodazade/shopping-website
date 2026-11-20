@@ -1,44 +1,121 @@
 <script setup lang="ts">
 import { ShieldCheck, Truck, HandCoins, Headset } from "@lucide/vue";
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
-  stock: number;
-};
+import type { Product, ProductVariant } from "#imports";
 
 const products: Product[] = [
   {
     id: 1,
-    name: "پسته ۵۰۰ گرمی",
-    price: 1500000,
-    image: "../public/images/Product/400x400.webp",
-    stock: 1,
+    name: "پسته",
+    slug: "pesteh",
+    description: "پسته تازه و باکیفیت",
+    brand_id: null,
+    category_id: 1,
+    product_type: "simple",
+    status: "published",
+    variants: [
+      {
+        id: 101,
+        product_id: 1,
+        title: "۵۰۰ گرم",
+        sku: "PST-500",
+        price: 1500000,
+        stock: 10,
+        is_active: true,
+        weight_value: 500,
+        weight_unit: "g",
+      },
+    ],
   },
   {
     id: 2,
-    name: "بادام ۵۰۰ گرمی",
-    price: 1100000,
-    image: "../public/images/Product/400x400.webp",
-    stock: 1,
+    name: "بادام",
+    slug: "badam",
+    description: "بادام تازه",
+    brand_id: null,
+    category_id: 1,
+    product_type: "variable",
+    status: "published",
+    variants: [
+      {
+        id: 201,
+        product_id: 2,
+        title: "۲۵۰ گرم",
+        sku: "BDM-250",
+        price: 600000,
+        stock: 8,
+        is_active: true,
+        weight_value: 250,
+        weight_unit: "g",
+      },
+      {
+        id: 202,
+        product_id: 2,
+        title: "۵۰۰ گرم",
+        sku: "BDM-500",
+        price: 1100000,
+        stock: 5,
+        is_active: true,
+        weight_value: 500,
+        weight_unit: "g",
+      },
+    ],
   },
   {
     id: 3,
-    name: "گردو ۵۰۰ گرمی",
-    price: 1100000,
-    image: "../public/images/Product/400x400.webp",
-    stock: 0,
+    name: "گردو",
+    slug: "gerdoo",
+    description: "گردوی تازه",
+    brand_id: null,
+    category_id: 1,
+    product_type: "simple",
+    status: "published",
+    variants: [
+      {
+        id: 303,
+        product_id: 3,
+        title: "۵۰۰ گرم",
+        sku: "GRD-500",
+        price: 1100000,
+        stock: 0,
+        is_active: true,
+        weight_value: 500,
+        weight_unit: "g",
+      },
+    ],
   },
   {
     id: 4,
-    name: "بستنی خشک ۵۰۰ گرمی",
-    price: 550000,
-    image: "../public/images/Product/400x400.webp",
-    stock: 5,
+    name: "بستنی خشک",
+    slug: "dryicecream",
+    description: "بستنی خشک تازه و باکیفیت",
+    brand_id: null,
+    category_id: 1,
+    product_type: "simple",
+    status: "published",
+    variants: [
+      {
+        id: 404,
+        product_id: 4,
+        title: "500 گرم",
+        sku: "PST-600",
+        price: 1500000,
+        stock: 10,
+        is_active: true,
+        weight_value: 500,
+        weight_unit: "g",
+      },
+    ],
   },
 ];
+
+const productImages: Record<number, string> = {
+  1: "/images/Product/400x400.webp",
+  2: "/images/Product/400x400.webp",
+  3: "/images/Product/400x400.webp",
+  4: "/images/Product/400x400.webp",
+};
+
+const defaultImage = "/images/Product/400x400.webp";
 </script>
 <template>
   <section id="background">
@@ -117,15 +194,16 @@ const products: Product[] = [
       </ul>
     </div>
   </section>
-  <section class="flex justify-center gap-5 p-5">
+  <section class="flex flex-wrap gap-5 p-1">
     <ProductCard
       v-for="product in products"
-      :id="product.id"
       :key="product.id"
+      :id="product.id"
       :name="product.name"
-      :price="product.price"
-      :image="product.image"
-      :stock="product.stock"
+      :slug="product.slug"
+      :image="productImages[product.id] ?? defaultImage"
+      :product_type="product.product_type"
+      :variants="product.variants"
     />
   </section>
 </template>

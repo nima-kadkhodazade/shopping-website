@@ -2,29 +2,51 @@
 import { Heart, ShoppingCart, CircleCheck } from "@lucide/vue";
 import { formatPrice } from "#imports";
 import { ref } from "#imports";
+import type { ProductType, ProductVariant } from "#imports";
+import { getDefaultVariant } from "#imports";
+const { addToCart } = useCart();
 
 const props = defineProps<{
   id: number;
   name: string;
-  price: number;
+  slug: string;
   image: string;
-  stock: number;
+  product_type: ProductType;
+  variants: ProductVariant[];
 }>();
+
+const defaultVariant = computed<ProductVariant | null>(() =>
+  getDefaultVariant(props.variants),
+);
+const router = useRouter();
+const toast = useToast();
 
 const isActive = ref(false);
 function toggleFav() {
   isActive.value = !isActive.value;
 }
 
-const toast = useToast();
 function addCartItem() {
-  useCart().addToCart({
-    id: props.id,
+  if (props.product_type === "variable") {
+    router.push(`/product/${props.slug}`);
+    return;
+  }
+  if (props.variants.length !== 1) {
+    console.error("Simple product must have exactly one variant");
+    return;
+  }
+  if (!defaultVariant.value) return;
+  const success = addToCart({
+    variant_id: defaultVariant.value.id,
+    product_id: props.id,
     name: props.name,
-    price: props.price,
+    variant_title: defaultVariant.value.title,
+    price: defaultVariant.value.price,
     quantity: 1,
+    stock: defaultVariant.value.stock,
+    image: props.image,
   });
-
+  if (!success) return;
   toast.add({
     title: "موفقیت",
     description: "به سبد خرید اضافه شد",
@@ -33,42 +55,42 @@ function addCartItem() {
 }
 </script>
 <template>
-  <div
-    class="bg-transparent hover:bg-[#2A6B5C] transition-colors p-3 rounded-2xl"
+  <article
+    style="width: 400px; height: auto"
+    class="flex rounded-xl flex-col bg-text-green group overflow-hidden cursor-pointer text-bg-green"
   >
-    <article
-      style="width: 400px; height: auto"
-      class="p-5 flex rounded-xl flex-col gap-5 bg-text-green text-bg-green"
+    <div>
+      <NuxtImg
+        :src="props.image"
+        height="400"
+        width="400"
+        loading="lazy"
+        class="aspect-square object-contain group-hover:scale-105 rounded-t-xl transition-all"
+      />
+    </div>
+    <div
+      class="flex flex-row-reverse items-center justify-around p-5 rounded-b-xl"
     >
-      <div>
-        <NuxtImg
-          :src="props.image"
-          height="400"
-          width="400"
-          loading="lazy"
-          class="aspect-square object-contain rounded-2xl transition-all"
-        />
+      <button
+        @click="toggleFav"
+        class="cursor-pointer outline-none hover:bg-bg-green hover:text-text-green p-2 rounded-full transition-colors"
+      >
+        <Heart :fill="isActive ? 'currentColor' : 'none'" />
+      </button>
+      <div class="flex flex-col items-center cursor-default select-none">
+        <span> {{ props.name }} </span>
+        <span v-if="defaultVariant">{{
+          formatPrice(defaultVariant.price)
+        }}</span>
+        <span v-else>ناموجود</span>
       </div>
-      <div class="flex flex-row-reverse justify-between items-center">
-        <button
-          @click="toggleFav"
-          class="cursor-pointer outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
-        >
-          <Heart :fill="isActive ? 'currentColor' : 'none'" />
-        </button>
-        <div class="flex flex-col items-center cursor-default select-none">
-          <span> {{ props.name }} </span>
-          <span v-if="props.stock > 0">{{ formatPrice(props.price) }}</span>
-          <span v-else>ناموجود</span>
-        </div>
-        <UButton
-          @click="addCartItem"
-          :disabled="props.stock == 0"
-          class="cursor-pointer active:bg-bg-green active:opacity-80 text-bg-green disabled:bg-transparent disabled:text-bg-green bg-text-green outline-none hover:bg-bg-green hover:text-text-green p-1 rounded transition-colors"
-        >
-          <ShoppingCart />
-        </UButton>
-      </div>
-    </article>
-  </div>
+      <UButton
+        @click="addCartItem"
+        :disabled="props.product_type === 'simple' && !defaultVariant"
+        class="cursor-pointer p-2 rounded-full bg-transparent active:bg-bg-green active:opacity-80 text-bg-green disabled:bg-transparent disabled:text-bg-green outline-none hover:bg-bg-green hover:text-text-green transition-colors"
+      >
+        <ShoppingCart />
+      </UButton>
+    </div>
+  </article>
 </template>
