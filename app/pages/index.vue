@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ShieldCheck, Truck, HandCoins, Headset } from "@lucide/vue";
-import type { Product, ProductVariant } from "#imports";
+import type { Product } from "#imports";
 
 const products: Product[] = [
   {
@@ -96,10 +96,10 @@ const products: Product[] = [
       {
         id: 404,
         product_id: 4,
-        title: "500 گرم",
+        title: "۵۰۰ گرم",
         sku: "PST-600",
         price: 1500000,
-        stock: 10,
+        stock: 1,
         is_active: true,
         weight_value: 500,
         weight_unit: "g",

@@ -1,16 +1,5 @@
 import { computed, onMounted, watch } from "vue";
 
-export interface CartItem {
-  variant_id: number;
-  product_id: number;
-  name: string;
-  variant_title: string;
-  price: number;
-  quantity: number;
-  stock: number;
-  image: string;
-}
-
 const isValidProduct = (value: unknown): value is CartItem => {
   if (typeof value !== "object" || value === null || Array.isArray(value))
     return false;
@@ -41,7 +30,7 @@ const isValidProduct = (value: unknown): value is CartItem => {
   )
     return false;
   if (
-    product.price < 0 ||
+    product.price <= 0 ||
     product.quantity <= 0 ||
     product.quantity > product.stock
   )
@@ -114,49 +103,34 @@ export function useCart() {
     return true;
   };
 
-  const increaseQuantity = (item: CartItem["variant_id"]): boolean => {
+  const increaseQuantity = (variantId: CartItem["variant_id"]): boolean => {
     const findItem = cartItems.value.find(
-      (product) => product.variant_id === item,
+      (product) => product.variant_id === variantId,
     );
     if (!findItem) return false;
-    if (findItem.quantity < findItem.stock) {
-      ++findItem.quantity;
-      console.log("Product quantity increased successfully: ", cartItems.value);
-      return true;
-    } else {
-      console.log("Product stock not enough");
-      return false;
-    }
+    if (findItem.quantity >= findItem.stock) return false;
+    ++findItem.quantity;
+    return true;
   };
 
-  const decreaseQuantity = (item: CartItem["variant_id"]) => {
-    const findItem = cartItems.value.find(
-      (product) => product.variant_id === item,
+  const decreaseQuantity = (variantId: CartItem["variant_id"]): boolean => {
+    const item = cartItems.value.find(
+      (product) => product.variant_id === variantId,
     );
-    if (findItem) {
-      if (findItem.quantity >= 2) {
-        --findItem.quantity;
-      } else {
-        console.log("Minimum quantity reached.");
-      }
-    } else {
-      console.log("Product not found in cart.");
-      return;
-    }
-    console.log("Product quantity decreased successfully.", cartItems.value);
+    if (!item || item.quantity <= 1) return false;
+    item.quantity--;
+    return true;
   };
 
-  const removeFromCart = (id: CartItem["variant_id"]) => {
-    const findIndexItem = cartItems.value.findIndex(
-      (product) => product.variant_id === id,
+  const removeFromCart = (variantId: CartItem["variant_id"]): boolean => {
+    const index = cartItems.value.findIndex(
+      (product) => product.variant_id === variantId,
     );
-    if (findIndexItem >= 0) {
-      cartItems.value.splice(findIndexItem, 1);
-    } else {
-      console.log("Product not found in cart.");
-      return;
-    }
-    console.log("Product Deleted.", cartItems.value);
+
+    if (index === -1) return false;
+
+    cartItems.value.splice(index, 1);
+    return true;
   };
 
   const cartTotal = computed(() =>
@@ -167,11 +141,12 @@ export function useCart() {
 
   return {
     cartItems,
+    cartTotal,
+    isCartLoaded,
     addToCart,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
-    cartTotal,
     loadCart,
   };
 }

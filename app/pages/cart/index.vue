@@ -1,39 +1,31 @@
 <script setup lang="ts">
-import { Plus, CircleCheck, Minus } from "@lucide/vue";
-import { useCart, type Product } from "#imports";
+import { ShoppingBasket, MoveLeft } from "@lucide/vue";
+import { useCart } from "#imports";
 import ProductItem from "~/components/cart/ProductItem.vue";
-const { increaseQuantity, decreaseQuantity, removeFromCart } =
-  useCart();
-const toast = useToast();
-function increaseQuantitytest() {
-  const success = increaseQuantity(101);
-  if (!success) return;
-  toast.add({
-    title: "موفقیت",
-    description: "به سبد خرید اضافه شد",
-    icon: CircleCheck,
-  });
-}
-function decreaseQuantitytest() {
-  decreaseQuantity(101);
-  toast.add({
-    title: "موفقیت",
-    description: `تعداد سفارش شما کاهش یافت`,
-    icon: CircleCheck,
-  });
-}
-function deleteOrder() {
-  removeFromCart(101);
-  toast.add({
-    title: "موفقیت",
-    description: `سفارش شما حذف شد`,
-    icon: CircleCheck,
-  });
-}
+import { formatPrice } from "#imports";
+const {
+  cartItems,
+  cartTotal,
+  increaseQuantity,
+  decreaseQuantity,
+  removeFromCart,
+  isCartLoaded,
+} = useCart();
 </script>
 <template>
-  <section>
-    <div class="flex justify-center">
+  <section class="p-4">
+    <div v-if="!isCartLoaded" class="flex p-16 justify-center items-center">
+      <UEmpty loading title="در حال بارگذاری سبد خرید" size="xl" />
+    </div>
+    <div v-else-if="cartItems.length > 0" class="flex justify-center flex-col">
+      <div
+        class="bg-text-green text-black flex gap-2 items-center p-2 justify-center rounded-xl"
+      >
+        <span class="font-bold">مجموع سبد خرید:</span>
+        <span class="font-bold">
+          {{ formatPrice(cartTotal) }}
+        </span>
+      </div>
       <table class="table-auto border-collapse">
         <thead>
           <tr>
@@ -45,29 +37,33 @@ function deleteOrder() {
         </thead>
         <tbody>
           <ProductItem
-            image="/images/Product/400x400.webp"
-            :key="1"
-            :quantity="5"
-            :variant_id="101"
-            :product_id="1"
-            name="پسته"
-            variant_title="500 گرمی"
-            :price="1000000"
-            :stock="5"
-          />
-          <ProductItem
-            image="/images/Product/400x400.webp"
-            :key="1"
-            :quantity="5"
-            :variant_id="201"
-            :product_id="2"
-            name="بادام"
-            variant_title="1 کیلویی"
-            :price="560000"
-            :stock="10"
+            v-for="item in cartItems"
+            :key="item.variant_id"
+            v-bind="item"
+            @increase="increaseQuantity"
+            @decrease="decreaseQuantity"
+            @remove="removeFromCart"
+            MoveLeft
           />
         </tbody>
       </table>
+    </div>
+    <!-- Empty Cart -->
+    <div v-else class="flex p-10 justify-center items-center">
+      <UEmpty
+        :icon="ShoppingBasket"
+        title="سبد کالایی شما خالی است."
+        description="هنوز محصولی به سبد خرید اضافه نکرده‌اید."
+        size="xl"
+        :actions="[
+          {
+            label: 'مشاهده محصولات',
+            to: '/products',
+            color: 'neutral',
+            variant: 'subtle',
+          },
+        ]"
+      />
     </div>
   </section>
 </template>

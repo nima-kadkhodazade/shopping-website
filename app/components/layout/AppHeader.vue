@@ -27,7 +27,7 @@ const cartCount = computed(() =>
             <NuxtLink to="/">صفحه اصلی</NuxtLink>
           </li>
           <li class="item-animate">
-            <NuxtLink to="/product">محصولات</NuxtLink>
+            <NuxtLink to="/products">محصولات</NuxtLink>
           </li>
           <li class="item-animate">دسته بندی ها</li>
           <li class="item-animate">درباره ما</li>

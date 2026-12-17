@@ -28,7 +28,7 @@ function toggleFav() {
 
 function addCartItem() {
   if (props.product_type === "variable") {
-    router.push(`/product/${props.slug}`);
+    router.push(`/products/${props.slug}`);
     return;
   }
   if (props.variants.length !== 1) {
@@ -56,18 +56,18 @@ function addCartItem() {
 </script>
 <template>
   <article
-    style="width: 400px; height: auto"
+    style="width: 310px; height: auto"
     class="flex rounded-xl flex-col bg-text-green group overflow-hidden cursor-pointer text-bg-green"
   >
-    <div>
+    <NuxtLink>
       <NuxtImg
         :src="props.image"
         height="400"
         width="400"
         loading="lazy"
-        class="aspect-square object-contain group-hover:scale-105 rounded-t-xl transition-all"
+        class="aspect-square object-contain group-hover:scale-105 transition-all"
       />
-    </div>
+    </NuxtLink>
     <div
       class="flex flex-row-reverse items-center justify-around p-5 rounded-b-xl"
     >
@@ -78,7 +78,9 @@ function addCartItem() {
         <Heart :fill="isActive ? 'currentColor' : 'none'" />
       </button>
       <div class="flex flex-col items-center cursor-default select-none">
-        <span> {{ props.name }} </span>
+        <span class="select-none">
+          {{ props.name }}
+        </span>
         <span v-if="defaultVariant">{{
           formatPrice(defaultVariant.price)
         }}</span>

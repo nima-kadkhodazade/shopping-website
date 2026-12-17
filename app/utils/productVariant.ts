@@ -43,9 +43,7 @@ export function findLightWeight(
 export function getDefaultVariant(
   variants: ProductVariant[],
 ): ProductVariant | null {
-  const availableVariants = variants.filter(
-    (variant) => variant.is_active && variant.stock > 0,
-  );
+  const availableVariants = variants.filter((variant) => variant.is_active && variant.stock > 0)
 
   return findLightWeight(availableVariants);
 }
