@@ -57,7 +57,7 @@ function addCartItem() {
 <template>
   <article
     style="width: 310px; height: auto"
-    class="flex rounded-xl flex-col bg-text-green group overflow-hidden cursor-pointer text-bg-green"
+    class="flex rounded-xl flex-col bg-text-green group overflow-hidden text-bg-green"
   >
     <NuxtLink>
       <NuxtImg
